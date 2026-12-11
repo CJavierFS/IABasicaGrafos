@@ -243,13 +243,13 @@ public class GridWaypoints : MonoBehaviour
         // Patrón do labirinto: true = camiñable, false = obstáculo
         // Este patrón pode modificarse para crear diferentes labirintos
         bool[,] walkablePattern = {
-            { true,  true,  false, true,  true,  true  },   // Fila 0
-            { true,  false, true,  true,  true,  true  },   // Fila 1
-            { true,  false, true,  true,  true,  true  },   // Fila 2
-            { true,  true,  true,  false, true,  true  },   // Fila 3
-            { true,  true,  true,  true,  false, true  },   // Fila 4
-            { true,  true,  false, true,  false, true  },   // Fila 5
-            { true,  false, false, true,  true,  true  }    // Fila 6
+            { true , true , true , true , true , true  },
+            { true , false, false, true , false, true  },
+            { true , true , false, true , true , false },
+            { true , false, false, false, true , true  },
+            { true , false, true , true , false, true  },
+            { true , false, false, true , false, true  },
+            { true , true , true , true , true , true  }
         };
 
         // Crear a estrutura de datos baseada no patrón
@@ -392,8 +392,8 @@ public class GridWaypoints : MonoBehaviour
      */
     void SetupStartAndEndNodes()
     {
-        startNode = grid[0, 0];     // Esquina superior esquerda
-        endNode = grid[6, 5];       // Esquina inferior dereita
+        startNode = grid[6, 0];     // Esquina superior esquerda
+        endNode = grid[0, 5];       // Esquina inferior dereita
         
         // Garantir que inicio e destino sexan sempre accesibles
         startNode.Walkable = true;
